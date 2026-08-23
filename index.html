@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Peringkat Tajweed Quiz</title>
+  <title>Peringkat Tajweed Quiz #2</title>
   <meta name="description" content="Sistem peringkat kuis tajweed berdasarkan kecepatan dan ketepatan jawaban">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
             <circle cx="24" cy="24" r="22" stroke="url(#logoGrad)" stroke-width="2.5" fill="none"/>
             <path d="M24 8 L24 12 M24 36 L24 40 M8 24 L12 24 M36 24 L40 24" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round"/>
             <circle cx="24" cy="24" r="14" stroke="url(#logoGrad)" stroke-width="1.5" fill="none" opacity="0.5"/>
-            <text x="24" y="29" text-anchor="middle" fill="url(#logoGrad)" font-size="14" font-family="Amiri" font-weight="700">ت</text>
+            <text x="24" y="30" text-anchor="middle" fill="url(#logoGrad)" font-size="16" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700">?</text>
             <defs>
               <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48">
                 <stop offset="0%" stop-color="#38bdf8"/>
@@ -36,11 +36,31 @@
         </div>
         <div>
           <h1 class="title">Peringkat Tajweed Quiz</h1>
-          <p class="subtitle">Kecepatan & Ketepatan Jawaban</p>
+          <select id="quizSelector" class="quiz-selector">
+            <!-- Options populated by JS -->
+          </select>
+          <p class="subtitle" id="quizDesc">Kecepatan & Ketepatan Jawaban</p>
         </div>
       </div>
-      <a href="https://forms.gle/nxu1V37WyP3DAV946" target="_blank" rel="noopener noreferrer" class="btn btn-quiz">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-icon" aria-label="Ganti Tema" title="Ganti Tema">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="https://forms.gle/nxu1V37WyP3DAV946" target="_blank" rel="noopener noreferrer" class="btn btn-quiz" id="btnQuiz">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
           <polyline points="14 2 14 8 20 8"/>
           <line x1="16" y1="13" x2="8" y2="13"/>
@@ -48,7 +68,8 @@
           <polyline points="10 9 9 9 8 9"/>
         </svg>
         Mulai Quiz
-      </a>
+        </a>
+      </div>
     </div>
   </header>
 

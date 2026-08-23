@@ -6,9 +6,18 @@
   'use strict';
 
   // ---- CONFIGURATION ----
-  // Ganti URL di bawah ini dengan Link CSV Publik dari Google Sheets Anda
-  const GOOGLE_SHEETS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRsqa2-4ENEKRyBlagTYgpO3sDUa8p1c9xE_I5uckDAq4ubWKleqEZzs6ik-tKQ1JZf61ESYkoJIrIE/pub?gid=1337153437&single=true&output=csv'; 
+  const QUIZZES = [
+    {
+      id: "quiz-2",
+      title: "Quiz #2 (Terbaru)",
+      desc: "Hukum Nun Mati dan Tanwin",
+      csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsqa2-4ENEKRyBlagTYgpO3sDUa8p1c9xE_I5uckDAq4ubWKleqEZzs6ik-tKQ1JZf61ESYkoJIrIE/pub?gid=1337153437&single=true&output=csv",
+      formUrl: "https://forms.gle/nxu1V37WyP3DAV946"
+    }
+    // Tambahkan Quiz #3, Quiz #4 di sini nantinya
+  ];
 
+  let currentQuizId = QUIZZES[0].id;
   // ---- DOM References ----
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => document.querySelectorAll(sel);
@@ -24,6 +33,13 @@
     perfectScores: $('#perfectScores'),
     // Toast
     toastContainer: $('#toastContainer'),
+    // Theme & Quiz
+    quizSelector: $('#quizSelector'),
+    quizDesc: $('#quizDesc'),
+    btnQuiz: $('#btnQuiz'),
+    themeToggle: $('#themeToggle'),
+    iconSun: $('.icon-sun'),
+    iconMoon: $('.icon-moon'),
     // Particles
     particles: $('#particles'),
   };
@@ -249,8 +265,10 @@
 
   // ---- Fetch Data ----
   async function loadData() {
+    const currentQuiz = QUIZZES.find(q => q.id === currentQuizId);
+    if (!currentQuiz) return;
     try {
-      const response = await fetch(GOOGLE_SHEETS_CSV_URL + '&_=' + new Date().getTime(), {
+      const response = await fetch(currentQuiz.csvUrl + '&_=' + new Date().getTime(), {
         cache: 'no-store'
       });
       
@@ -295,8 +313,51 @@
   }
 
   // ---- Init ----
+  function updateThemeIcon(theme) {
+    if (theme === 'light') {
+       elements.iconSun.style.display = 'none';
+       elements.iconMoon.style.display = 'block';
+    } else {
+       elements.iconSun.style.display = 'block';
+       elements.iconMoon.style.display = 'none';
+    }
+  }
+
   function init() {
     initParticles();
+
+    // Init Quiz Selector
+    elements.quizSelector.innerHTML = QUIZZES.map(q => `<option value="${q.id}">${q.title}</option>`).join('');
+    elements.quizSelector.addEventListener('change', (e) => {
+      currentQuizId = e.target.value;
+      const currentQuiz = QUIZZES.find(q => q.id === currentQuizId);
+      if (currentQuiz) {
+         elements.quizDesc.textContent = currentQuiz.desc;
+         elements.btnQuiz.href = currentQuiz.formUrl;
+         loadData();
+      }
+    });
+
+    // Set initial values
+    const currentQuiz = QUIZZES.find(q => q.id === currentQuizId);
+    if (currentQuiz) {
+      elements.quizDesc.textContent = currentQuiz.desc;
+      elements.btnQuiz.href = currentQuiz.formUrl;
+    }
+
+    // Theme logic
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    elements.themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateThemeIcon(next);
+    });
+
     // Auto load data on init
     loadData();
     
@@ -304,10 +365,5 @@
     setInterval(loadData, 5 * 60 * 1000);
   }
 
-  // Run
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  window.addEventListener('DOMContentLoaded', init);
 })();
