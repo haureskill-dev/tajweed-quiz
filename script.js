@@ -213,18 +213,30 @@
   function parseCSV(csvText) {
     const rows = csvText.split('\n').filter(row => row.trim() !== '');
     if (rows.length < 2) return []; // Only header or empty
+    // Parse headers to find dynamic column indexes
+    const headers = rows[0].split(',').map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
     
+    let timestampIdx = headers.findIndex(h => h.includes('timestamp') || h.includes('waktu'));
+    let scoreIdx = headers.findIndex(h => h.includes('score') || h.includes('skor'));
+    let nameIdx = headers.findIndex(h => h.includes('nama') || h.includes('name') || h.includes('peserta'));
+    let timeIdx = headers.findIndex(h => h.includes('timer') || h.includes('duration') || h.includes('time'));
+
+    // Fallbacks if not found (Default Google Form behavior)
+    if (timestampIdx === -1) timestampIdx = 0;
+    if (scoreIdx === -1) scoreIdx = 1;
+    if (nameIdx === -1) nameIdx = 2;
+    if (timeIdx === -1) timeIdx = 3;
+
     const dataRows = rows.slice(1); 
     
     const parsedData = dataRows.map((row, index) => {
       // Pemisah koma (jika ada koma di dalam teks, parsing akan rusak)
       // Gunakan regex untuk menangani koma dalam string (standar CSV format)
-      // Tapi untuk case simple form biasanya cukup.
       const cols = row.split(',').map(c => c.trim().replace(/^"|"$/g, ''));
       
-      const timestampRaw = cols[0] || '';
-      const scoreRaw = cols[1] || '';
-      const nameRaw = cols[2] || 'Anonim';
+      const timestampRaw = cols[timestampIdx] || '';
+      const scoreRaw = cols[scoreIdx] || '';
+      const nameRaw = cols[nameIdx] || 'Anonim';
 
       let correct = 0;
       let total = 0;
@@ -242,9 +254,13 @@
 
       const timestamp = new Date(timestampRaw).getTime() || Date.now();
 
-      let timeStr = cols[3] ? cols[3].trim() : '-';
-      // Mencegah jawaban quiz (Idgham dll) muncul sebagai waktu, kita set default ke '-' jika bukan angka
-      if (!/^[\d:\.]+$/.test(timeStr)) {
+      let timeStr = cols[timeIdx] ? cols[timeIdx].trim() : '-';
+      
+      // Parse format "In time (46s)" or "46s"
+      const match = timeStr.match(/(\d+)s/i);
+      if (match) {
+        timeStr = match[1] + 's';
+      } else if (!/^[\d:\.]+$/.test(timeStr)) {
         timeStr = '-';
       } else if (!timeStr.toLowerCase().includes('s') && timeStr !== '-') {
         timeStr += 's';
