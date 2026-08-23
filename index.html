@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peringkat Tajweed Quiz</title>
+  <meta name="description" content="Sistem peringkat kuis tajweed berdasarkan kecepatan dan ketepatan jawaban">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating particles background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-glow"></div>
+    <div class="header-content">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="url(#logoGrad)" stroke-width="2.5" fill="none"/>
+            <path d="M24 8 L24 12 M24 36 L24 40 M8 24 L12 24 M36 24 L40 24" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="14" stroke="url(#logoGrad)" stroke-width="1.5" fill="none" opacity="0.5"/>
+            <text x="24" y="29" text-anchor="middle" fill="url(#logoGrad)" font-size="14" font-family="Amiri" font-weight="700">ت</text>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#818cf8"/>
+                <stop offset="100%" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">Peringkat Tajweed Quiz</h1>
+          <p class="subtitle">Kecepatan & Ketepatan Jawaban</p>
+        </div>
+      </div>
+      <a href="https://forms.gle/nxu1V37WyP3DAV946" target="_blank" rel="noopener noreferrer" class="btn btn-quiz">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        Mulai Quiz
+      </a>
+    </div>
+  </header>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-participants">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div>
+        <p class="stat-value" id="totalParticipants">0</p>
+        <p class="stat-label">Peserta</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-avg">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+      </div>
+      <div>
+        <p class="stat-value" id="avgScore">0%</p>
+        <p class="stat-label">Rata-rata Skor</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-perfect">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="stat-value" id="perfectScores">0</p>
+        <p class="stat-label">Skor Sempurna</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Banner -->
+  <section class="info-banner">
+    <div class="info-content">
+      <div class="info-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+      </div>
+      <div>
+        <p class="info-title">Cara Bermain</p>
+        <p class="info-text">Klik tombol <strong>"Mulai Quiz"</strong> untuk mengerjakan quiz via Google Form. Peringkat ditentukan oleh <strong>ketepatan jawaban (skor)</strong> terlebih dahulu. Jika ada nilai yang sama (seri), peringkat akan ditentukan dari <strong>waktu pengiriman form</strong> (siapa yang submit lebih cepat).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top 3 Podium -->
+    <section class="podium-section" id="podiumSection" style="display:none;">
+      <h2 class="section-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#titleGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="7"/>
+          <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+          <defs>
+            <linearGradient id="titleGrad" x1="0" y1="0" x2="24" y2="24">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        Podium Teratas
+      </h2>
+      <div class="podium-container" id="podiumContainer"></div>
+    </section>
+
+    <!-- Ranking Table -->
+    <section class="ranking-section">
+      <div class="ranking-header">
+        <h2 class="section-title">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Papan Peringkat
+        </h2>
+
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrapper">
+        <table class="ranking-table" id="rankingTable">
+          <thead>
+            <tr>
+              <th class="th-rank">#</th>
+              <th class="th-name">Nama Peserta</th>
+              <th class="th-score">Skor (%)</th>
+              <th class="th-correct">Benar</th>
+              <th class="th-total">Total Soal</th>
+
+              <!-- <th class="th-actions">Aksi</th> -->
+            </tr>
+          </thead>
+          <tbody id="rankingBody">
+            <!-- Dynamic content -->
+          </tbody>
+        </table>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <line x1="17" y1="11" x2="23" y2="11"/>
+            </svg>
+          </div>
+          <p class="empty-title">Belum ada peserta</p>
+          <p class="empty-desc">Belum ada peserta yang mengisi form atau Google Sheets belum terhubung.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals Removed for Google Sheets Integration -->
+
+  <!-- Toast notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Peringkat Tajweed Quiz &copy; 2026 &mdash; Quiz via Google Form</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
