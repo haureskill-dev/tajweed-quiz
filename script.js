@@ -37,8 +37,8 @@
   }
 
   function calcScore(correct, total) {
-    if (total === 0 || isNaN(total) || isNaN(correct)) return 0;
-    return Math.round((correct / total) * 100);
+    if (isNaN(correct)) return 0;
+    return correct;
   }
 
   /**
@@ -55,10 +55,11 @@
     });
   }
 
-  function getScoreClass(score) {
-    if (score >= 90) return 'score-excellent';
-    if (score >= 70) return 'score-good';
-    if (score >= 50) return 'score-average';
+  function getScoreClass(correct, total) {
+    const pct = total > 0 ? (correct / total) * 100 : 0;
+    if (pct >= 90) return 'score-excellent';
+    if (pct >= 70) return 'score-good';
+    if (pct >= 50) return 'score-average';
     return 'score-low';
   }
 
@@ -97,15 +98,15 @@
     elements.totalParticipants.textContent = count;
 
     if (count === 0) {
-      elements.avgScore.textContent = '0%';
+      elements.avgScore.textContent = '0';
       elements.perfectScores.textContent = '0';
       return;
     }
 
     const totalScore = sorted.reduce((sum, p) => sum + calcScore(p.correct, p.total), 0);
-    elements.avgScore.textContent = Math.round(totalScore / count) + '%';
+    elements.avgScore.textContent = Math.round(totalScore / count);
 
-    const perfect = sorted.filter((p) => calcScore(p.correct, p.total) === 100).length;
+    const perfect = sorted.filter((p) => p.correct === p.total && p.total > 0).length;
     elements.perfectScores.textContent = perfect;
   }
 
@@ -129,7 +130,7 @@
             ${i === 0 ? '<span class="podium-crown">👑</span>' : ''}
             <div class="podium-medal">${i + 1}</div>
             <p class="podium-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</p>
-            <p class="podium-score">${score}%</p>
+            <p class="podium-score">${score}</p>
             <p class="podium-time">${p.time}</p>
           </div>
         `;
@@ -169,7 +170,7 @@
       .map((p, idx) => {
         const rank = rankMap.get(p.id) || idx + 1;
         const score = calcScore(p.correct, p.total);
-        const scoreClass = getScoreClass(score);
+        const scoreClass = getScoreClass(p.correct, p.total);
         const rankClass = getRankClass(rank);
         const delay = Math.min(idx * 0.05, 0.5);
 
@@ -179,8 +180,7 @@
               <span class="rank-badge ${rankClass}">${rank}</span>
             </td>
             <td class="cell-name">${escapeHtml(p.name)}</td>
-            <td class="cell-score ${scoreClass}">${score}%</td>
-            <td class="cell-correct">${p.correct}</td>
+            <td class="cell-score ${scoreClass}">${score}</td>
             <td class="cell-time">${p.time}</td>
           </tr>
         `;
