@@ -130,7 +130,7 @@
             <div class="podium-medal">${i + 1}</div>
             <p class="podium-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</p>
             <p class="podium-score">${score}%</p>
-            <p class="podium-time">${p.correct}/${p.total} benar</p>
+            <p class="podium-time">${p.time}</p>
           </div>
         `;
       })
@@ -181,7 +181,7 @@
             <td class="cell-name">${escapeHtml(p.name)}</td>
             <td class="cell-score ${scoreClass}">${score}%</td>
             <td class="cell-correct">${p.correct}</td>
-            <td class="cell-total">${p.total}</td>
+            <td class="cell-time">${p.time}</td>
           </tr>
         `;
       })
@@ -226,12 +226,21 @@
 
       const timestamp = new Date(timestampRaw).getTime() || Date.now();
 
+      let timeStr = cols[3] ? cols[3].trim() : '-';
+      // Mencegah jawaban quiz (Idgham dll) muncul sebagai waktu, kita set default ke '-' jika bukan angka
+      if (!/^[\d:\.]+$/.test(timeStr)) {
+        timeStr = '-';
+      } else if (!timeStr.toLowerCase().includes('s') && timeStr !== '-') {
+        timeStr += 's';
+      }
+
       return {
         id: generateId(index),
         name: nameRaw,
         correct: correct,
         total: total,
-        timestamp: timestamp
+        timestamp: timestamp,
+        time: timeStr !== '-' ? timeStr : '- s'
       };
     });
 
