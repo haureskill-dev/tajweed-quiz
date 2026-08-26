@@ -456,13 +456,22 @@ body {
   font-size: 0.9rem;
 }
 
-.info-text {
-  font-size: 0.85rem;
+.info-text, .info-list {
+  font-size: 0.8rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
-.info-text strong {
+.info-list {
+  margin-top: 4px;
+  padding-left: 20px;
+}
+
+.info-list li {
+  margin-bottom: 4px;
+}
+
+.info-text strong, .info-list strong {
   color: var(--text-primary);
 }
 
