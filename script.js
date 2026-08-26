@@ -8,13 +8,19 @@
   // ---- CONFIGURATION ----
   const QUIZZES = [
     {
+      id: "quiz-3",
+      title: "Quiz #3 (Terbaru)",
+      desc: "Hukum Nun & Mim Sukun", // Silakan ganti sesuai nama materi
+      csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsqa2-4ENEKRyBlagTYgpO3sDUa8p1c9xE_I5uckDAq4ubWKleqEZzs6ik-tKQ1JZf61ESYkoJIrIE/pub?gid=1169297517&single=true&output=csv", // Wajib diganti dengan link CSV Quiz 3
+      formUrl: "https://s.id/tajweedquiz-3"
+    },
+    {
       id: "quiz-2",
-      title: "Quiz #2 (Terbaru)",
+      title: "Quiz #2",
       desc: "Hukum Nun Mati dan Tanwin",
       csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsqa2-4ENEKRyBlagTYgpO3sDUa8p1c9xE_I5uckDAq4ubWKleqEZzs6ik-tKQ1JZf61ESYkoJIrIE/pub?gid=1337153437&single=true&output=csv",
       formUrl: "https://forms.gle/nxu1V37WyP3DAV946"
     }
-    // Tambahkan Quiz #3, Quiz #4 di sini nantinya
   ];
 
   let currentQuizId = QUIZZES[0].id;
@@ -94,8 +100,8 @@
     const iconSvg = type === 'success'
       ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
       : type === 'info'
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
 
     toast.innerHTML = `<span class="toast-icon">${iconSvg}</span><span>${message}</span>`;
     elements.toastContainer.appendChild(toast);
@@ -215,7 +221,7 @@
     if (rows.length < 2) return []; // Only header or empty
     // Parse headers to find dynamic column indexes
     const headers = rows[0].split(',').map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
-    
+
     let timestampIdx = headers.findIndex(h => h.includes('timestamp') || h.includes('waktu'));
     let scoreIdx = headers.findIndex(h => h.includes('score') || h.includes('skor'));
     let nameIdx = headers.findIndex(h => h.includes('nama') || h.includes('name') || h.includes('peserta'));
@@ -227,13 +233,13 @@
     if (nameIdx === -1) nameIdx = 2;
     if (timeIdx === -1) timeIdx = 3;
 
-    const dataRows = rows.slice(1); 
-    
+    const dataRows = rows.slice(1);
+
     const parsedData = dataRows.map((row, index) => {
       // Pemisah koma (jika ada koma di dalam teks, parsing akan rusak)
       // Gunakan regex untuk menangani koma dalam string (standar CSV format)
       const cols = row.split(',').map(c => c.trim().replace(/^"|"$/g, ''));
-      
+
       const timestampRaw = cols[timestampIdx] || '';
       const scoreRaw = cols[scoreIdx] || '';
       const nameRaw = cols[nameIdx] || 'Anonim';
@@ -255,7 +261,7 @@
       const timestamp = new Date(timestampRaw).getTime() || Date.now();
 
       let timeStr = cols[timeIdx] ? cols[timeIdx].trim() : '-';
-      
+
       // Parse format "In time (46s)" or "46s"
       const match = timeStr.match(/(\d+)s/i);
       if (match) {
@@ -287,16 +293,16 @@
       const response = await fetch(currentQuiz.csvUrl + '&_=' + new Date().getTime(), {
         cache: 'no-store'
       });
-      
+
       if (!response.ok) throw new Error('Gagal memuat data');
-      
+
       const csvText = await response.text();
       participants = parseCSV(csvText);
-      
+
       refreshUI();
       // Optionally show toast, but since it auto refreshes, maybe better not to spam.
       // showToast('Data berhasil diperbarui', 'success');
-      
+
     } catch (error) {
       console.error(error);
       showToast('Gagal terhubung ke Google Sheets', 'error');
@@ -331,11 +337,11 @@
   // ---- Init ----
   function updateThemeIcon(theme) {
     if (theme === 'light') {
-       elements.iconSun.style.display = 'none';
-       elements.iconMoon.style.display = 'block';
+      elements.iconSun.style.display = 'none';
+      elements.iconMoon.style.display = 'block';
     } else {
-       elements.iconSun.style.display = 'block';
-       elements.iconMoon.style.display = 'none';
+      elements.iconSun.style.display = 'block';
+      elements.iconMoon.style.display = 'none';
     }
   }
 
@@ -348,9 +354,9 @@
       currentQuizId = e.target.value;
       const currentQuiz = QUIZZES.find(q => q.id === currentQuizId);
       if (currentQuiz) {
-         elements.quizDesc.textContent = currentQuiz.desc;
-         elements.btnQuiz.href = currentQuiz.formUrl;
-         loadData();
+        elements.quizDesc.textContent = currentQuiz.desc;
+        elements.btnQuiz.href = currentQuiz.formUrl;
+        loadData();
       }
     });
 
@@ -376,7 +382,7 @@
 
     // Auto load data on init
     loadData();
-    
+
     // Auto refresh every 5 minutes
     setInterval(loadData, 5 * 60 * 1000);
   }
