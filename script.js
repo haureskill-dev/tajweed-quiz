@@ -195,6 +195,9 @@
         const scoreClass = getScoreClass(p.correct, p.total);
         const rankClass = getRankClass(rank);
         const delay = Math.min(idx * 0.05, 0.5);
+        
+        // Menghitung jumlah jawaban benar (1 soal = 20 poin)
+        const correctAnswers = Math.round(p.correct / 20);
 
         return `
           <tr data-id="${p.id}" style="animation-delay: ${delay}s">
@@ -202,6 +205,7 @@
               <span class="rank-badge ${rankClass}">${rank}</span>
             </td>
             <td class="cell-name">${escapeHtml(p.name)}</td>
+            <td class="cell-score" style="text-align: center; color: var(--accent-emerald); font-weight: 700;">${correctAnswers}</td>
             <td class="cell-score ${scoreClass}">${score}</td>
             <td class="cell-time">${p.time}</td>
           </tr>
