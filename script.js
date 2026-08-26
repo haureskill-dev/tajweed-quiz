@@ -205,7 +205,7 @@
               <span class="rank-badge ${rankClass}">${rank}</span>
             </td>
             <td class="cell-name">${escapeHtml(p.name)}</td>
-            <td class="cell-score" style="text-align: center; color: var(--accent-emerald); font-weight: 700;">${correctAnswers}</td>
+            <td class="cell-score" style="text-align: center; color: var(--accent-emerald); font-weight: 700;">${correctAnswers}/5</td>
             <td class="cell-score ${scoreClass}">${score}</td>
             <td class="cell-time">${p.time}</td>
           </tr>
