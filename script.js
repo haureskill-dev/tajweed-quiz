@@ -153,7 +153,7 @@
             <div class="podium-medal">${i + 1}</div>
             <p class="podium-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</p>
             <p class="podium-score">${score}</p>
-            <p class="podium-time">${p.time}</p>
+            <p class="podium-time">${escapeHtml(p.time)}</p>
           </div>
         `;
       })
@@ -162,9 +162,12 @@
 
   function escapeHtml(str) {
     if (!str) return '';
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   // ---- Ranking Table ----
@@ -207,7 +210,7 @@
             <td class="cell-name">${escapeHtml(p.name)}</td>
             <td class="cell-score" style="text-align: center; color: var(--accent-emerald); font-weight: 700;">${correctAnswers}/5</td>
             <td class="cell-score ${scoreClass}">${score}</td>
-            <td class="cell-time">${p.time}</td>
+            <td class="cell-time">${escapeHtml(p.time)}</td>
           </tr>
         `;
       })
